@@ -1,0 +1,205 @@
+.review-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Category & Status Filter Header */
+.review-filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(18, 20, 32, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.25rem;
+}
+
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Premium 3D Flashcard Arena */
+.flashcard-stage {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.flashcard-wrapper-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.flashcard-wrapper-3d.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Shared card side properties */
+.card-side-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--border-radius-lg);
+  border: 2px solid var(--border-color);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.card-side-front {
+  background: linear-gradient(135deg, rgba(18, 20, 32, 0.9), rgba(26, 29, 48, 0.9));
+  border-color: rgba(0, 245, 255, 0.2);
+}
+
+.card-side-back {
+  background: linear-gradient(135deg, rgba(26, 29, 48, 0.95), rgba(18, 20, 32, 0.95));
+  border-color: rgba(176, 38, 255, 0.25);
+  transform: rotateY(180deg);
+}
+
+/* Front card layout elements */
+.front-japanese-term {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  animation: float 3s infinite ease-in-out;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.front-romaji-term {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: lowercase;
+  margin-top: -0.5rem;
+}
+
+/* Status stamp icons */
+.status-stamp-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 10;
+}
+
+.status-stamp-audio {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 10;
+}
+
+/* Back card details */
+.back-translation {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-warning);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+  margin-top: auto;
+  margin-bottom: 0.5rem;
+}
+
+.back-example-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: auto;
+}
+
+.back-japanese-ex {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.back-meaning-ex {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Action stamp markers */
+.study-markers-container {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-marker-pill {
+  flex: 1;
+  max-width: 180px;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: var(--border-radius-full);
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.btn-marker-pill.marker-memorized {
+  border-color: rgba(57, 255, 20, 0.2);
+  color: var(--color-success);
+}
+.btn-marker-pill.marker-memorized:hover {
+  background: rgba(57, 255, 20, 0.08);
+  box-shadow: var(--glow-green);
+}
+
+.btn-marker-pill.marker-difficult {
+  border-color: rgba(255, 0, 127, 0.2);
+  color: var(--color-secondary);
+}
+.btn-marker-pill.marker-difficult:hover {
+  background: rgba(255, 0, 127, 0.08);
+  box-shadow: var(--glow-pink);
+}
+
+.btn-marker-pill.active-stamp-memorized {
+  background: rgba(57, 255, 20, 0.15);
+  border-color: var(--color-success);
+  color: var(--color-success);
+  box-shadow: var(--glow-green);
+}
+
+.btn-marker-pill.active-stamp-difficult {
+  background: rgba(255, 0, 127, 0.15);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: var(--glow-pink);
+}

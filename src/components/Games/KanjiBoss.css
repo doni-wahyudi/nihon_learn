@@ -1,0 +1,186 @@
+.boss-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.boss-card {
+  background: linear-gradient(135deg, rgba(10, 11, 16, 0.9), rgba(18, 20, 32, 0.9));
+  border: 2px solid rgba(255, 0, 127, 0.15);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-premium);
+  position: relative;
+}
+
+/* Combat Arena Split */
+.battle-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Boss HUD & Frame */
+.boss-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: rgba(255, 0, 127, 0.03);
+  border: 1px solid rgba(255, 0, 127, 0.2);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  transition: var(--transition-fast);
+}
+
+.boss-hud.hit-shake {
+  animation: shake 0.3s ease-in-out;
+  border-color: var(--color-secondary);
+  background: rgba(255, 0, 127, 0.15);
+}
+
+.boss-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+  text-shadow: var(--glow-pink);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hp-bar-outer {
+  height: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hp-bar-inner-boss {
+  height: 100%;
+  background: linear-gradient(90deg, #ff007f, #b026ff);
+  box-shadow: var(--glow-pink);
+  border-radius: var(--border-radius-full);
+  transition: width 0.3s ease-out;
+}
+
+/* Player HUD */
+.player-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(57, 255, 20, 0.03);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  border-radius: var(--border-radius-md);
+  transition: var(--transition-fast);
+}
+
+.player-hud.hit-shake {
+  animation: shake 0.3s ease-in-out;
+  border-color: var(--color-success);
+  background: rgba(57, 255, 20, 0.15);
+}
+
+.player-name-hud {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-success);
+  text-shadow: var(--glow-green);
+  display: flex;
+  justify-content: space-between;
+}
+
+.hp-bar-inner-player {
+  height: 100%;
+  background: linear-gradient(90deg, #39ff14, #00f5ff);
+  box-shadow: var(--glow-green);
+  border-radius: var(--border-radius-full);
+  transition: width 0.3s ease-out;
+}
+
+/* Giant Shield Kanji Display */
+.kanji-combat-shield {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  background: rgba(18, 20, 32, 0.7);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glow-cyan);
+  text-align: center;
+}
+
+.kanji-boss-char {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+  margin-bottom: 0.5rem;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+/* Combat Options board */
+.combat-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 500px) {
+  .combat-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-combat-spell {
+  background: rgba(18, 20, 32, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-combat-spell:hover {
+  border-color: var(--color-secondary);
+  background: rgba(255, 0, 127, 0.03);
+  transform: translateY(-2px);
+}
+
+.btn-combat-spell.spell-correct {
+  background: rgba(57, 255, 20, 0.08);
+  border-color: var(--color-success);
+  color: var(--color-success);
+  box-shadow: var(--glow-green);
+}
+
+.btn-combat-spell.spell-wrong {
+  background: rgba(255, 0, 127, 0.08);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: var(--glow-pink);
+}
+
+.spell-name-tag {
+  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-muted);
+}

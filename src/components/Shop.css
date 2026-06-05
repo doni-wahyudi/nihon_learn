@@ -1,0 +1,175 @@
+.shop-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shop-header-banner {
+  background: linear-gradient(135deg, rgba(180, 38, 255, 0.15), rgba(0, 245, 255, 0.15));
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--glow-cyan);
+}
+
+.shop-title {
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+/* Wallet board */
+.shop-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid var(--color-warning);
+  padding: 0.5rem 1.5rem;
+  border-radius: var(--border-radius-full);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-warning);
+  text-shadow: var(--glow-gold);
+  margin-top: 1rem;
+}
+
+/* Categories split */
+.shop-section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.shop-item-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.shop-item-icon-wrapper {
+  font-size: 3rem;
+  text-align: center;
+  padding: 1.5rem 0;
+  background: rgba(255,255,255,0.02);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: var(--transition-smooth);
+}
+
+.shop-item-card:hover .shop-item-icon-wrapper {
+  background: rgba(0, 245, 255, 0.04);
+  border-color: rgba(0, 245, 255, 0.15);
+  box-shadow: var(--glow-cyan);
+}
+
+.shop-item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.shop-item-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.shop-item-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+}
+
+/* Buy & Equip buttons */
+.btn-buy-action {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-smooth);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-buy-action.btn-buy {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+}
+
+.btn-buy-action.btn-buy:hover {
+  background: #ffffff;
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-buy-action.btn-buy:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-buy-action.btn-equip {
+  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  color: var(--color-primary);
+}
+
+.btn-buy-action.btn-equip:hover {
+  background: rgba(0, 245, 255, 0.15);
+}
+
+.btn-buy-action.btn-active-equipped {
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  cursor: pointer;
+}
+
+.btn-buy-action.btn-active-equipped:hover {
+  background: rgba(255, 0, 127, 0.08);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+.btn-buy-action.btn-active-equipped:hover::after {
+  content: ' (LEPAS)';
+}
+
+/* Consumable stock tracker */
+.consumable-inventory-tag {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-success);
+}

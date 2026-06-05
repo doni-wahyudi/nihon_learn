@@ -1,0 +1,157 @@
+.connector-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.connector-card {
+  background: linear-gradient(135deg, rgba(18, 20, 32, 0.85), rgba(26, 29, 48, 0.85));
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: var(--shadow-premium);
+}
+
+/* Reactor Circuit Visual arena */
+.reactor-circuit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-md);
+  border: 1px dashed var(--border-color);
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.reactor-circuit.powered {
+  border-style: solid;
+  border-color: var(--color-success);
+  box-shadow: var(--glow-green);
+  background: rgba(57, 255, 20, 0.02);
+}
+
+.reactor-circuit.overload {
+  border-style: solid;
+  border-color: var(--color-secondary);
+  box-shadow: var(--glow-pink);
+  background: rgba(255, 0, 127, 0.02);
+}
+
+.sentence-node {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Slot for the missing particle */
+.particle-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  box-shadow: var(--glow-cyan);
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-primary);
+  transition: var(--transition-smooth);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.reactor-circuit.powered .particle-slot {
+  border-color: var(--color-success);
+  box-shadow: var(--glow-green);
+  color: var(--color-success);
+  animation: none;
+}
+
+.reactor-circuit.overload .particle-slot {
+  border-color: var(--color-secondary);
+  box-shadow: var(--glow-pink);
+  color: var(--color-secondary);
+  animation: none;
+}
+
+/* Particle Pills Selector */
+.pills-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.btn-particle-pill {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--border-radius-full);
+  background: rgba(18, 20, 32, 0.9);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+.btn-particle-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Explanation pane style */
+.explanation-panel {
+  background: rgba(18, 20, 32, 0.9);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  animation: fade-in-up 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.particle-rules-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.rule-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.rule-card-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}

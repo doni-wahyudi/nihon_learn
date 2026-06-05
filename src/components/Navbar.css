@@ -1,0 +1,225 @@
+.navbar-premium {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--navbar-height);
+  background: rgba(10, 11, 16, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 100;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.nav-brand-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+}
+
+.nav-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* XP Bar Layout */
+.xp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 200px;
+}
+
+@media (max-width: 680px) {
+  .xp-container {
+    display: none; /* Hide on small mobile to avoid crowding */
+  }
+}
+
+.xp-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.xp-bar-outer {
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.xp-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  box-shadow: var(--glow-cyan);
+  border-radius: var(--border-radius-full);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Coins Wallet Widget */
+.coins-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--border-radius-full);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-warning);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.05);
+}
+
+.coins-widget:hover {
+  background: rgba(255, 215, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-gold);
+}
+
+.coin-icon {
+  font-size: 1rem;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+/* Streak Widget style */
+.streak-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 60, 0, 0.05);
+  border: 1px solid rgba(255, 60, 0, 0.2);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--border-radius-full);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ff5500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.streak-widget:hover {
+  background: rgba(255, 60, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.streak-flame {
+  font-size: 1.1rem;
+  animation: float 2s infinite ease-in-out;
+}
+
+/* Audio Setting & Profile Widgets */
+.settings-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-icon-setting {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-icon-setting:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(0, 245, 255, 0.05);
+}
+
+.btn-icon-setting.active {
+  background: rgba(0, 245, 255, 0.1);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: var(--glow-cyan);
+}
+
+/* User Mascot Profile Circle */
+.user-profile-circle-container {
+  position: relative;
+}
+
+.user-profile-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-full);
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--glow-cyan);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.user-profile-circle:hover {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.user-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Equipped Accessory Overlay Positioning */
+.avatar-accessory-crown {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+  z-index: 105;
+  filter: drop-shadow(0 2px 5px rgba(255, 215, 0, 0.5));
+  animation: float 3s infinite ease-in-out;
+}
+
+.avatar-accessory-visor {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.1rem;
+  z-index: 105;
+  pointer-events: none;
+  filter: drop-shadow(var(--glow-cyan));
+  animation: float 2.5s infinite ease-in-out;
+}
